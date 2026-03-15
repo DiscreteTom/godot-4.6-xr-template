@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cbvmuhvb57kqq"]
+
+[ext_resource type="Script" uid="uid://hwn8cr2syml" path="res://scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cack7bku2ppso" path="res://scripts/controller_io.gd" id="2_5vw27"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://btknduttnmoxf" path="res://addons/godot-xr-tools/misc/vr_common_shader_cache.tscn" id="2_kek77"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_lquwl"]
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://dx3swqg2owe4p" path="res://addons/godot-xr-tools/objects/grab_points/grab_point_hand.gd" id="6_7mycd"]
+
+[sub_resource type="Environment" id="Environment_ig7tw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mycd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_272bh"]
+
+[node name="Root" type="Node3D" unique_id=739048155]
+script = ExtResource("1_ig7tw")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=426036905]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=1952034042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="VRCommonShaderCache" parent="XROrigin3D/XRCamera3D" unique_id=1689269813 instance=ExtResource("2_kek77")]
+
+[node name="XRController3DLeft" type="XRController3D" parent="XROrigin3D" unique_id=1790377116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+tracker = &"left_hand"
+script = ExtResource("2_5vw27")
+
+[node name="LeftHand" parent="XROrigin3D/XRController3DLeft" unique_id=1127863720 instance=ExtResource("2_h2yge")]
+
+[node name="FunctionPickup" parent="XROrigin3D/XRController3DLeft" unique_id=2112472350 instance=ExtResource("3_lquwl")]
+
+[node name="XRController3DRight" type="XRController3D" parent="XROrigin3D" unique_id=1050976371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+tracker = &"right_hand"
+script = ExtResource("2_5vw27")
+
+[node name="RightHand" parent="XROrigin3D/XRController3DRight" unique_id=679134817 instance=ExtResource("3_1bvp3")]
+
+[node name="FunctionPickup" parent="XROrigin3D/XRController3DRight" unique_id=789728655 instance=ExtResource("3_lquwl")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=724430440]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=445230722]
+environment = SubResource("Environment_ig7tw")
+
+[node name="XRToolsPickable" type="RigidBody3D" parent="." unique_id=968970886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.5)
+collision_layer = 4
+collision_mask = 196615
+gravity_scale = 0.0
+script = ExtResource("5_lquwl")
+second_hand_grab = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="XRToolsPickable" unique_id=545698620]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("BoxShape3D_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XRToolsPickable" unique_id=145076371]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("BoxMesh_272bh")
+
+[node name="GrabPointHandLeft" type="Marker3D" parent="XRToolsPickable" unique_id=1802884945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+script = ExtResource("6_7mycd")
+
+[node name="GrabPointHandRight" type="Marker3D" parent="XRToolsPickable" unique_id=1993699606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+script = ExtResource("6_7mycd")
+hand = 1
